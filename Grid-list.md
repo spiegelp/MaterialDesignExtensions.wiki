@@ -1,6 +1,9 @@
 # Grid list
 The grid list is not a control. It is template for a `ListBox` to render it as a grid list. You will find details and usage scenarios in the [Material Design specification](https://material.io/guidelines/components/grid-lists.html).
 
+## Screenshots
+![](https://github.com/spiegelp/MaterialDesignExtensions/raw/master/screenshots/GridList.png)
+
 ## Code example
 ```xaml
 <ListBox Style="{StaticResource MaterialDesignGridList}" ItemsSource="{Binding Path=Items, Mode=OneTime}">
