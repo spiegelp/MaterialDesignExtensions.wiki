@@ -5,61 +5,61 @@ There a two layouts for a stepper, namely horizontal and vertical. Additionally 
 
 ## API
 ### Stepper
-|Property|Description|
+| Property | Description |
 | --- | --- |
-|`Layout`|Defines the stepper as either horizontal or vertical.|
-|`IsLinear`|Enables the linear mode by disabling the buttons of the header.|
-|`Steps`|The steps which will be shown inside the stepper.|
-|`ActiveStep`|The active step. (read-only)|
-|`BlockNavigationOnValidationErrors`|Specifies whether validation errors will block the navigation or not.|
+| `Layout` | Defines the stepper as either horizontal or vertical. |
+| `IsLinear` | Enables the linear mode by disabling the buttons of the header. |
+| `Steps` | The steps which will be shown inside the stepper. |
+| `ActiveStep` | The active step. (read-only) |
+| `BlockNavigationOnValidationErrors` | Specifies whether validation errors will block the navigation or not. |
 
-|Event|Description|
+| Event | Description |
 | --- | --- |
-|`ActiveStepChanged`|An event raised by changing to active step.|
-|`ContinueNavigation`|An event raised by navigating to the next step in a linear order.|
-|`BackNavigation`|An event raised by navigating to the previous step in a linear order.|
-|`StepNavigation`|An event raised by navigating to an arbitrarystep in a non-linear stepper.|
-|`CancelNavigation`|An event raised by cancelling the process.|
-|`StepValidation`|An event raised by starting the validation of an step.|
+| `ActiveStepChanged` | An event raised by changing to active step. |
+| `ContinueNavigation` | An event raised by navigating to the next step in a linear order. |
+| `BackNavigation` | An event raised by navigating to the previous step in a linear order. |
+| `StepNavigation` | An event raised by navigating to an arbitrarystep in a non-linear stepper. |
+| `CancelNavigation` | An event raised by cancelling the process. |
+| `StepValidation` | An event raised by starting the validation of an step. |
 
-|Command|Description|
+| Command | Description |
 | --- | --- |
-|`ActiveStepChangedCommand`|A command called by changing the active step.|
-|`ContinueNavigationCommand`|A command called by navigating to the next step in a linear order.|
-|`BackNavigationCommand`|A command called by navigating to the previous step in a linear order.|
-|`StepNavigationCommand`|A command called by navigating to an arbitrary step in a non-linear stepper.|
-|`CancelNavigationCommand`|A command called by cancelling the process.|
-|`StepValidationCommand`|A command called by starting the validation of an step.|
+| `ActiveStepChangedCommand` | A command called by changing the active step. |
+| `ContinueNavigationCommand` | A command called by navigating to the next step in a linear order. |
+| `BackNavigationCommand` | A command called by navigating to the previous step in a linear order. |
+| `StepNavigationCommand` | A command called by navigating to an arbitrary step in a non-linear stepper. |
+| `CancelNavigationCommand` | A command called by cancelling the process. |
+| `StepValidationCommand` | A command called by starting the validation of an step. |
 
 ### IStep
 `IStep` is the basic interface for representing a step in a `Stepper`. `Step` does implement it.
 
-|Property|Description|
+| Property | Description |
 | --- | --- |
-|`Header`|The header of the step.|
-|`Content`|The content of the step.|
-|`HasValidationErrors`|True, if this step is in an invalid semantic state.|
+| `Header` | The header of the step. |
+| `Content` | The content of the step. |
+| `HasValidationErrors` | True, if this step is in an invalid semantic state. |
 
-|Method|Description|
+| Method | Description |
 | --- | --- |
-|`Validate`|Validates this step.|
+| `Validate` | Validates this step. |
 
 ### StepTitleHeader
 `StepTitleHeader` realizes a nice text header with first and second level titles as shown on the screenshots. The corresponding data template is already implemented and will be automatically applied.
 
-|Property|Description|
+| Property | Description |
 | --- | --- |
-|`FirstLevelTitle`|The text of the first level title. A value of null will hide this title.|
-|`SecondLevelTitle`|The text of the second level title beneath the first level title. A value of null will hide the this title. It uses a smaller font size.|
+| `FirstLevelTitle` | The text of the first level title. A value of null will hide this title. |
+| `SecondLevelTitle` | The text of the second level title beneath the first level title. A value of null will hide the this title. It uses a smaller font size. |
 
 ### StepButtonBar
 `StepButtonBar` is a convenience control for the navigation buttons inside a `Stepper`. It features buttons as shown on the bottom of screenshots. Setting the content for a button will show it. Otherwise the button will be collapsed.
 
-|Property|Description|
+| Property | Description |
 | --- | --- |
-|`Continue`|The content for the continue button.|
-|`Back`|The content for the back button.|
-|`Cancel`|The content for the cancel button.|
+| `Continue` | The content for the continue button. |
+| `Back` | The content for the back button. |
+| `Cancel` | The content for the cancel button. |
 
 ## Screenshots
 ![](https://github.com/spiegelp/MaterialDesignExtensions/raw/master/screenshots/HorizontalStepper.png)
@@ -151,6 +151,7 @@ Finally, we can create the `Stepper`:
 
 You can define the steps inside the XAML alternatively, if you do not like the code behind:
 ```xaml
+<!-- we also need the namespace of Step next to the others defined by the previous snippet -->
 xmlns:model="clr-namespace:MaterialDesignExtensions.Model;assembly=MaterialDesignExtensions"
 
 <!-- assuming the data templates are available -->
