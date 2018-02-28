@@ -148,3 +148,45 @@ Finally, we can create the `Stepper`:
 ```xaml
 <controls:Stepper IsLinear="False" Layout="Horizontal" Steps="{Binding Path=Steps, Mode=OneTime}" />
 ```
+
+You can define the steps inside the XAML alternatively, if you do not like the code behind:
+```xaml
+xmlns:model="clr-namespace:MaterialDesignExtensions.Model;assembly=MaterialDesignExtensions"
+
+<!-- assuming the data templates are available -->
+
+<controls:Stepper IsLinear="False" Layout="Horizontal">
+    <model:Step>
+        <model:Step.Header>
+            <model:StepTitleHeader FirstLevelTitle="What is a Stepper?" />
+        </model:Step.Header>
+        <model:Step.Content>
+            <viewModel:StepperTutorialOneViewModel />
+        </model:Step.Content>
+    </model:Step>
+    <model:Step>
+        <model:Step.Header>
+            <model:StepTitleHeader FirstLevelTitle="Layout and navigation" />
+        </model:Step.Header>
+        <model:Step.Content>
+            <viewModel:StepperTutorialTwoViewModel />
+        </model:Step.Content>
+    </model:Step>
+    <model:Step>
+        <model:Step.Header>
+            <model:StepTitleHeader FirstLevelTitle="Steps" SecondLevelTitle="Header and content" />
+        </model:Step.Header>
+        <model:Step.Content>
+            <viewModel:StepperTutorialThreeViewModel />
+        </model:Step.Content>
+    </model:Step>
+    <model:Step>
+        <model:Step.Header>
+            <model:StepTitleHeader FirstLevelTitle="Validation" />
+        </model:Step.Header>
+        <model:Step.Content>
+            <viewModel:StepperTutorialFourViewModel />
+        </model:Step.Content>
+    </model:Step>
+</controls:Stepper>
+```
