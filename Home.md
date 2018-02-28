@@ -8,9 +8,9 @@ Material Design Extensions features the following controls:
 
 | Control | Details | Status |
 | --- | --- | --- |
-| Stepper | Custom `Stepper` control ([specification](https://material.io/guidelines/components/steppers.html)) | Done |
-| Oversized number spinner | Custom `OversizedNumberSpinner` control | Done |
-| Grid list | Templates for `ListBox` to render as a grid list ([specification](https://material.io/guidelines/components/grid-lists.html)) | Done |
+| [Stepper](https://github.com/spiegelp/MaterialDesignExtensions/wiki/Stepper) | Custom `Stepper` control ([specification](https://material.io/guidelines/components/steppers.html)) | Done |
+| [Oversized number spinner](https://github.com/spiegelp/MaterialDesignExtensions/wiki/Oversized-number-spinner) | Custom `OversizedNumberSpinner` control | Done |
+| [Grid list](https://github.com/spiegelp/MaterialDesignExtensions/wiki/Grid-list) | Templates for `ListBox` to render as a grid list ([specification](https://material.io/guidelines/components/grid-lists.html)) | Done |
 | Open directory | Custom `OpenDirectoryControl` and `OpenDirectoryDialog` control | Done |
 | Open file | Custom `OpenFileControl` and `OpenFileDialog` control | Done |
 | Save file | Custom `SaveFileControl` and `SaveFileDialog` control | Done |
