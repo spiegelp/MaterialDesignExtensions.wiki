@@ -44,6 +44,23 @@ There a two layouts for a stepper, namely horizontal and vertical. Additionally 
 | --- | --- |
 |`Validate`|Validates this step.|
 
+### StepTitleHeader
+`StepTitleHeader` realizes a nice text header with first and second level titles as shown on the screenshots. The corresponding data template is already implemented and will be automatically applied.
+
+|Property|Description|
+| --- | --- |
+|`FirstLevelTitle`|The text of the first level title. A value of null will hide this title.|
+|`SecondLevelTitle`|The text of the second level title beneath the first level title. A value of null will hide the this title. It uses a smaller font size.|
+
+### StepButtonBar
+`StepButtonBar` is a convenience control for the navigation buttons inside a `Stepper`. It features buttons as shown on the bottom of screenshots. Setting the content for a button will show it. Otherwise the button will be collapsed.
+
+|Property|Description|
+| --- | --- |
+|`Continue`|The content for the continue button.|
+|`Back`|The content for the back button.|
+|`Cancel`|The content for the cancel button.|
+
 ## Screenshots
 ![](https://github.com/spiegelp/MaterialDesignExtensions/raw/master/screenshots/HorizontalStepper.png)
 
