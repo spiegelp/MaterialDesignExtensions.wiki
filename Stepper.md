@@ -10,6 +10,7 @@ There a two layouts for a stepper, namely horizontal and vertical. Additionally 
 |`IsLinear`|Enables the linear mode by disabling the buttons of the header.|
 |`Steps`|The steps which will be shown inside the stepper.|
 |`ActiveStep`|The active step. (read-only)|
+|`BlockNavigationOnValidationErrors`|Specifies whether validation errors will block the navigation or not.|
 
 |Event|Description|
 | --- | --- |
@@ -18,6 +19,14 @@ There a two layouts for a stepper, namely horizontal and vertical. Additionally 
 |`BackNavigation`|An event raised by navigating to the previous step in a linear order.|
 |`StepNavigation`|An event raised by navigating to an arbitrarystep in a non-linear stepper.|
 |`CancelNavigation`|An event raised by cancelling the process.|
+|`StepValidation`|An event raised by starting the validation of an step.|
+
+|Command|Description|
+| --- | --- |
+|`ActiveStepChangedCommand`|A command called by changing the active step.|
+|`ContinueNavigationCommand`|A command called by navigating to the next step in a linear order.|
+|`BackNavigationCommand`|A command called by navigating to the previous step in a linear order.|
+|`CancelNavigationCommand`|A command called by cancelling the process.|
 
 ## Screenshots
 ![](https://github.com/spiegelp/MaterialDesignExtensions/raw/master/screenshots/HorizontalStepper.png)
