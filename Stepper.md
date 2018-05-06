@@ -90,7 +90,7 @@ public class StepperTutorialFourViewModel
 }
 ```
 
-Next we create a property for the list of steps. Our stepper will bind to it:
+Next we create a property for the list of steps. Our stepper will bind to it. The steps are required to implement the `IStep` interface. The class `Step` already implements the interface, so we will use it. If you like to implement some custom validation logic, you may create your own sub class to override the `Validate()` method.
 ```c#
 public List<IStep> Steps
 {
