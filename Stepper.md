@@ -191,3 +191,12 @@ xmlns:model="clr-namespace:MaterialDesignExtensions.Model;assembly=MaterialDesig
     </model:Step>
 </controls:Stepper>
 ```
+
+## Validation
+The `Stepper` supports different ways to run custom validation logic for its steps. The validation procedure will be triggered right before any navigation. The validation logic will set the `HasValidationErrors` property of the steo, if it detects some invalid invalid. According to the `BlockNavigationOnValidationErrors` property the `Stepper` may cancel the navigation as long as the step has validation errors.
+
+### Sub class of IStep
+You can implement validation logic for each step by implementing your own class by inheriting from `IStep` or `Step`. The you can override the `Validate()` method.
+
+### Register for the event or command
+The `Stepper` has a `StepValidation` event and a `StepValidationCommand` command. You can register your custom event handler or command to hook up validation. The step to validate will be assigned to the arguments of them.
