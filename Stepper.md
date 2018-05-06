@@ -198,5 +198,70 @@ The `Stepper` supports different ways to run custom validation logic for its ste
 ### Sub class of IStep
 You can implement validation logic for each step by implementing your own class by inheriting from `IStep` or `Step`. The you can override the `Validate()` method.
 
+```c#
+public class MyStepOne : Step
+{
+    public MyStepOne() : base() { }
+    
+    public override void Validate()
+    {
+        // place your validation logic here
+        //     assuming we have a input field for the birthday of the person and want to check the input
+        bool ageOk = CheckAgeOfPerson();
+        
+        // if the age is not OK, we set a validation error
+        if (ageOk)
+        {
+            HasValidationErrors = false;
+        }
+        else
+        {
+            HasValidationErrors = true;
+        }
+    }
+}
+```
+
 ### Register for the event or command
 The `Stepper` has a `StepValidation` event and a `StepValidationCommand` command. You can register your custom event handler or command to hook up validation. The step to validate will be assigned to the arguments of them.
+
+```c#
+public class MyControl : UserControl
+{
+    // define a command
+    public static readonly MyValidationCommand = new RoutedCommand();
+    
+    public MyControl()
+        : base()
+    {
+        CommandBindings.Add(new CommandBinding(MyValidationCommand, StepValidationCommandHandler));
+    }
+    
+    // define an event handler
+    private void StepValidationHandler(object sender, StepValidationEventArgs args)
+    {
+        // call some validation logic
+        args.Step.HasValidationErrors = !ValidateTheStep(args.Step);
+    }
+
+    private void StepValidationCommandHandler(object sender, ExecutedRoutedEventArgs args)
+    {
+        // call some validation logic
+        args.Step.HasValidationErrors = !ValidateTheStep(args.Parameter as IStep);
+    }
+    
+    // the validation method
+    private bool ValidateTheStep(IStep step)
+    {
+        // do some validation and return true or false
+        return true;
+    }
+}
+```
+
+```xaml
+<!-- register the event handler via XAML -->
+<controls:Stepper IsLinear="False" Layout="Horizontal" Steps="{Binding Path=Steps, Mode=OneTime}"
+                  StepValidation="StepValidationHandler"
+                  StepValidationCommand="{x:static local:MyControl.MyValidationCommand}" />
+```
